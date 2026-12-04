@@ -435,6 +435,7 @@ main {
   flex-direction: column;
   justify-content: flex-end;
   min-height: 620px;
+  container-type: inline-size;
   border-radius: var(--radius-xl);
   overflow: hidden;
   border: 1px solid var(--line-strong);
@@ -616,7 +617,7 @@ main {
   position: relative;
   z-index: 1;
   width: auto;
-  height: clamp(92px, 7.2vw, 130px);
+  height: clamp(52px, 14.4cqw, 128px);
   aspect-ratio: 1 / 1;
   object-fit: contain;
   transition: transform 0.35s var(--ease);
@@ -2041,10 +2042,6 @@ main {
     bottom: 26px;
     gap: 4px;
     padding: 0 4px;
-  }
-
-  .figure__media img {
-    height: clamp(46px, 12.6vw, 68px);
   }
 
   .figure__plate {
