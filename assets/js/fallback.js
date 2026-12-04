@@ -757,7 +757,7 @@ window.RAY_STUDIO_FALLBACK = {
       "title": "코덱스 실행",
       "owner": "코덱스",
       "desc": "30클립 컷, 롱폼 분할, 쇼츠 변환을 코드로 돌립니다.",
-      "state": "active"
+      "state": "next"
     },
     {
       "step": 4,
@@ -808,6 +808,13 @@ window.RAY_STUDIO_FALLBACK = {
       "sub": "live-status.json",
       "icon": "🗂️",
       "href": "data/live-status.json",
+      "external": true
+    },
+    {
+      "label": "운영 가이드",
+      "sub": "GUIDE.md · 6인 운영 절차",
+      "icon": "📘",
+      "href": "https://github.com/RP-AIOFFICE/ray-ai-studio/blob/main/GUIDE.md",
       "external": true
     }
   ],

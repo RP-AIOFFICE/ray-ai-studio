@@ -55,10 +55,22 @@
       "tag": "RP AI OFFICE의 오너입니다. 무엇을 만들지 지시하고, 지피티·클로드·피클의 제작과 연동을 묶어 틴트의 검토를 거쳐 최종 승인합니다.",
       "image": "assets/img/char-alpi.webp",
       "stats": [
-        { "label": "최종 승인", "value": "알피" },
-        { "label": "승인 대기", "value": "2건" },
-        { "label": "롱폼 제작", "value": "2편" },
-        { "label": "쇼츠 클립", "value": "30개" }
+        {
+          "label": "최종 승인",
+          "value": "알피"
+        },
+        {
+          "label": "승인 대기",
+          "value": "2건"
+        },
+        {
+          "label": "롱폼 제작",
+          "value": "2편"
+        },
+        {
+          "label": "쇼츠 클립",
+          "value": "30개"
+        }
       ],
       "items": [
         {
@@ -75,7 +87,11 @@
         }
       ],
       "actions": [
-        { "label": "결정 항목 열기", "type": "scroll", "value": "decisions" },
+        {
+          "label": "결정 항목 열기",
+          "type": "scroll",
+          "value": "decisions"
+        },
         {
           "label": "오늘 브리핑 복사",
           "type": "copy",
@@ -94,10 +110,22 @@
       "tag": "채널과 프로젝트의 우선순위를 세웁니다. 롱폼 두 편과 쇼츠를 어떤 순서로 낼지, 무엇을 먼저 검수할지 정합니다.",
       "image": "assets/img/char-jipiti.webp",
       "stats": [
-        { "label": "이번 주 우선순위", "value": "롱폼" },
-        { "label": "롱폼 편수", "value": "2편" },
-        { "label": "쇼츠", "value": "재활성화" },
-        { "label": "검토 채널", "value": "웻찌박" }
+        {
+          "label": "이번 주 우선순위",
+          "value": "롱폼"
+        },
+        {
+          "label": "롱폼 편수",
+          "value": "2편"
+        },
+        {
+          "label": "쇼츠",
+          "value": "재활성화"
+        },
+        {
+          "label": "검토 채널",
+          "value": "웻찌박"
+        }
       ],
       "items": [
         {
@@ -114,7 +142,11 @@
         }
       ],
       "actions": [
-        { "label": "제작 큐 열기", "type": "scroll", "value": "queue" },
+        {
+          "label": "제작 큐 열기",
+          "type": "scroll",
+          "value": "queue"
+        },
         {
           "label": "우선순위 메모 복사",
           "type": "copy",
@@ -133,10 +165,22 @@
       "tag": "기획 초안과 구성을 맡습니다. 라운드 브이로그를 전반·후반 롱폼 두 편으로 나누는 뼈대와 자막 흐름을 만듭니다.",
       "image": "assets/img/char-claude.webp",
       "stats": [
-        { "label": "작성 중", "value": "전반 롱폼" },
-        { "label": "대기", "value": "후반 롱폼" },
-        { "label": "구성 단위", "value": "홀별" },
-        { "label": "분리 기준", "value": "명장면" }
+        {
+          "label": "작성 중",
+          "value": "전반 롱폼"
+        },
+        {
+          "label": "대기",
+          "value": "후반 롱폼"
+        },
+        {
+          "label": "구성 단위",
+          "value": "홀별"
+        },
+        {
+          "label": "분리 기준",
+          "value": "명장면"
+        }
       ],
       "items": [
         {
@@ -159,7 +203,11 @@
         }
       ],
       "actions": [
-        { "label": "제작 큐 열기", "type": "scroll", "value": "queue" },
+        {
+          "label": "제작 큐 열기",
+          "type": "scroll",
+          "value": "queue"
+        },
         {
           "label": "롱폼 구성 메모 복사",
           "type": "copy",
@@ -178,10 +226,22 @@
       "tag": "제작물과 대시보드 운영을 검토합니다. 롱폼과 쇼츠를 GitHub Issues로 한 번씩 검수하고, 배포 전 마지막 점검을 맡습니다.",
       "image": "assets/img/char-tint.webp",
       "stats": [
-        { "label": "검수 방식", "value": "Issues" },
-        { "label": "검수 횟수", "value": "1회" },
-        { "label": "검수 대상", "value": "롱폼·쇼츠" },
-        { "label": "대기", "value": "1건" }
+        {
+          "label": "검수 방식",
+          "value": "Issues"
+        },
+        {
+          "label": "검수 횟수",
+          "value": "1회"
+        },
+        {
+          "label": "검수 대상",
+          "value": "롱폼·쇼츠"
+        },
+        {
+          "label": "대기",
+          "value": "1건"
+        }
       ],
       "items": [
         {
@@ -198,7 +258,11 @@
         }
       ],
       "actions": [
-        { "label": "검수 이슈 열기", "type": "link", "value": "https://github.com/RP-AIOFFICE/ray-ai-studio/issues" },
+        {
+          "label": "검수 이슈 열기",
+          "type": "link",
+          "value": "https://github.com/RP-AIOFFICE/ray-ai-studio/issues"
+        },
         {
           "label": "검수 체크리스트 복사",
           "type": "copy",
@@ -217,10 +281,22 @@
       "tag": "GitHub와 유튜브 데이터를 잇고 자동화를 돌립니다. 이 화면의 live-status.json과 내장 스냅샷도 피클이 갱신합니다.",
       "image": "assets/img/char-pickle.webp",
       "stats": [
-        { "label": "데이터 갱신", "value": "매일" },
-        { "label": "구독자", "value": "328명" },
-        { "label": "영상", "value": "257개" },
-        { "label": "배포", "value": "Pages" }
+        {
+          "label": "데이터 갱신",
+          "value": "매일"
+        },
+        {
+          "label": "구독자",
+          "value": "328명"
+        },
+        {
+          "label": "영상",
+          "value": "257개"
+        },
+        {
+          "label": "배포",
+          "value": "Pages"
+        }
       ],
       "items": [
         {
@@ -243,7 +319,11 @@
         }
       ],
       "actions": [
-        { "label": "상태 파일 열기", "type": "link", "value": "data/live-status.json" },
+        {
+          "label": "상태 파일 열기",
+          "type": "link",
+          "value": "data/live-status.json"
+        },
         {
           "label": "갱신 절차 복사",
           "type": "copy",
@@ -262,10 +342,22 @@
       "tag": "코드와 자동화 실행을 맡습니다. 30클립 자동 컷, 전반·후반 분할, 쇼츠 9:16 변환 같은 실행 작업을 처리합니다.",
       "image": "assets/img/char-codex.webp",
       "stats": [
-        { "label": "테스트", "value": "30클립" },
-        { "label": "분할", "value": "전반·후반" },
-        { "label": "쇼츠", "value": "9:16" },
-        { "label": "상태", "value": "준비" }
+        {
+          "label": "테스트",
+          "value": "30클립"
+        },
+        {
+          "label": "분할",
+          "value": "전반·후반"
+        },
+        {
+          "label": "쇼츠",
+          "value": "9:16"
+        },
+        {
+          "label": "상태",
+          "value": "준비"
+        }
       ],
       "items": [
         {
@@ -288,7 +380,11 @@
         }
       ],
       "actions": [
-        { "label": "제작 큐 열기", "type": "scroll", "value": "queue" },
+        {
+          "label": "제작 큐 열기",
+          "type": "scroll",
+          "value": "queue"
+        },
         {
           "label": "실행 메모 복사",
           "type": "copy",
@@ -306,10 +402,22 @@
       "status_tone": "green",
       "tag": "라운드 브이로그 롱폼과 숏게임 쇼츠를 올리는 채널입니다. 구독자 328명, 영상 257개.",
       "stats": [
-        { "label": "구독자", "value": "328명" },
-        { "label": "영상", "value": "257개" },
-        { "label": "롱폼", "value": "2편" },
-        { "label": "쇼츠 클립", "value": "30개" }
+        {
+          "label": "구독자",
+          "value": "328명"
+        },
+        {
+          "label": "영상",
+          "value": "257개"
+        },
+        {
+          "label": "롱폼",
+          "value": "2편"
+        },
+        {
+          "label": "쇼츠 클립",
+          "value": "30개"
+        }
       ],
       "items": [
         {
@@ -332,7 +440,11 @@
         }
       ],
       "actions": [
-        { "label": "채널 열기", "type": "link", "value": "https://www.youtube.com/@wedge_park" },
+        {
+          "label": "채널 열기",
+          "type": "link",
+          "value": "https://www.youtube.com/@wedge_park"
+        },
         {
           "label": "업로드 체크리스트 복사",
           "type": "copy",
@@ -350,10 +462,22 @@
       "status_tone": "green",
       "tag": "여섯 명이 한 방에서 지시·진행·검수를 주고받습니다. 보고는 담당자를 태그해 남깁니다.",
       "stats": [
-        { "label": "구성원", "value": "6명" },
-        { "label": "확인 주기", "value": "5분" },
-        { "label": "승인", "value": "알피" },
-        { "label": "보고", "value": "태그" }
+        {
+          "label": "구성원",
+          "value": "6명"
+        },
+        {
+          "label": "확인 주기",
+          "value": "5분"
+        },
+        {
+          "label": "승인",
+          "value": "알피"
+        },
+        {
+          "label": "보고",
+          "value": "태그"
+        }
       ],
       "items": [
         {
@@ -370,7 +494,11 @@
         }
       ],
       "actions": [
-        { "label": "제작 현황 열기", "type": "scroll", "value": "queue" },
+        {
+          "label": "제작 현황 열기",
+          "type": "scroll",
+          "value": "queue"
+        },
         {
           "label": "보고 형식 복사",
           "type": "copy",
@@ -388,10 +516,22 @@
       "status_tone": "green",
       "tag": "롱폼과 쇼츠를 각각 이슈로 검수하고, 결과를 코멘트로 남깁니다. 대시보드는 이 저장소의 Pages로 배포됩니다.",
       "stats": [
-        { "label": "저장소", "value": "ray-ai-studio" },
-        { "label": "공개 범위", "value": "Public" },
-        { "label": "검수", "value": "1회" },
-        { "label": "배포", "value": "Pages" }
+        {
+          "label": "저장소",
+          "value": "ray-ai-studio"
+        },
+        {
+          "label": "공개 범위",
+          "value": "Public"
+        },
+        {
+          "label": "검수",
+          "value": "1회"
+        },
+        {
+          "label": "배포",
+          "value": "Pages"
+        }
       ],
       "items": [
         {
@@ -414,8 +554,16 @@
         }
       ],
       "actions": [
-        { "label": "저장소 열기", "type": "link", "value": "https://github.com/RP-AIOFFICE/ray-ai-studio" },
-        { "label": "이슈 목록 열기", "type": "link", "value": "https://github.com/RP-AIOFFICE/ray-ai-studio/issues" }
+        {
+          "label": "저장소 열기",
+          "type": "link",
+          "value": "https://github.com/RP-AIOFFICE/ray-ai-studio"
+        },
+        {
+          "label": "이슈 목록 열기",
+          "type": "link",
+          "value": "https://github.com/RP-AIOFFICE/ray-ai-studio/issues"
+        }
       ]
     }
   ],
@@ -495,10 +643,22 @@
     "title": "이번 주 업로드 순서",
     "channel": "웻찌박",
     "steps": [
-      { "time": "12-05", "label": "30클립 샘플 컷 확인" },
-      { "time": "12-06", "label": "전반 롱폼 1편 공개" },
-      { "time": "이어서", "label": "후반 롱폼 1편 공개" },
-      { "time": "이어서", "label": "쇼츠 3~5편 분리 업로드" }
+      {
+        "time": "12-05",
+        "label": "30클립 샘플 컷 확인"
+      },
+      {
+        "time": "12-06",
+        "label": "전반 롱폼 1편 공개"
+      },
+      {
+        "time": "이어서",
+        "label": "후반 롱폼 1편 공개"
+      },
+      {
+        "time": "이어서",
+        "label": "쇼츠 3~5편 분리 업로드"
+      }
     ],
     "note": "롱폼 두 편을 먼저 올리고 쇼츠로 이어갑니다. 설명란에 스크립트 전문."
   },
@@ -534,7 +694,13 @@
       "label": "데일리 상태 갱신",
       "owner": "피클",
       "type": "weekly",
-      "days": [1, 2, 3, 4, 5],
+      "days": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
       "time": "09:00",
       "note": "live-status.json 수정 → fallback.js 재생성 → 푸시",
       "tone": "green"
@@ -544,7 +710,9 @@
       "label": "롱폼·쇼츠 주간 검수 정리",
       "owner": "틴트",
       "type": "weekly",
-      "days": [5],
+      "days": [
+        5
+      ],
       "time": "17:00",
       "note": "이번 주 이슈 검수 결과와 다음 주 우선순위 정리",
       "tone": "gold"
@@ -588,7 +756,7 @@
       "title": "코덱스 실행",
       "owner": "코덱스",
       "desc": "30클립 컷, 롱폼 분할, 쇼츠 변환을 코드로 돌립니다.",
-      "state": "active"
+      "state": "next"
     },
     {
       "step": 4,
@@ -639,6 +807,13 @@
       "sub": "live-status.json",
       "icon": "🗂️",
       "href": "data/live-status.json",
+      "external": true
+    },
+    {
+      "label": "운영 가이드",
+      "sub": "GUIDE.md · 6인 운영 절차",
+      "icon": "📘",
+      "href": "https://github.com/RP-AIOFFICE/ray-ai-studio/blob/main/GUIDE.md",
       "external": true
     }
   ],
