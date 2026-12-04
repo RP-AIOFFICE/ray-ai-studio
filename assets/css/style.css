@@ -616,10 +616,9 @@ main {
   position: relative;
   z-index: 1;
   width: auto;
-  height: clamp(92px, 6.8vw, 120px);
+  height: clamp(92px, 7.2vw, 130px);
   aspect-ratio: 1 / 1;
   object-fit: contain;
-  border-radius: 50%;
   transition: transform 0.35s var(--ease);
 }
 
@@ -694,7 +693,7 @@ main {
   left: 50%;
   bottom: 100%;
   z-index: 3;
-  transform: translate(-50%, 4px);
+  transform: translate(-50%, -6px);
   padding: 3px 8px;
   border-radius: 999px;
   background: rgba(4, 12, 7, 0.66);
@@ -1282,7 +1281,6 @@ main {
   width: 84px;
   height: 84px;
   object-fit: contain;
-  border-radius: 50%;
   filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.26));
 }
 
