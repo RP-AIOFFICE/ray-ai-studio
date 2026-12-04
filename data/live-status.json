@@ -53,7 +53,7 @@
       "status": "승인 대기 2건",
       "status_tone": "gold",
       "tag": "RP AI OFFICE의 오너입니다. 무엇을 만들지 지시하고, 지피티·클로드·피클의 제작과 연동을 묶어 틴트의 검토를 거쳐 최종 승인합니다.",
-      "image": "assets/img/char-alpi.webp",
+      "image": "assets/img/char-alpi.webp?v=2",
       "stats": [
         {
           "label": "최종 승인",
@@ -108,7 +108,7 @@
       "status": "우선순위 정리",
       "status_tone": "green",
       "tag": "채널과 프로젝트의 우선순위를 세웁니다. 롱폼 두 편과 쇼츠를 어떤 순서로 낼지, 무엇을 먼저 검수할지 정합니다.",
-      "image": "assets/img/char-jipiti.webp",
+      "image": "assets/img/char-jipiti.webp?v=2",
       "stats": [
         {
           "label": "이번 주 우선순위",
@@ -163,7 +163,7 @@
       "status": "롱폼 초안 작성",
       "status_tone": "green",
       "tag": "기획 초안과 구성을 맡습니다. 라운드 브이로그를 전반·후반 롱폼 두 편으로 나누는 뼈대와 자막 흐름을 만듭니다.",
-      "image": "assets/img/char-claude.webp",
+      "image": "assets/img/char-claude.webp?v=2",
       "stats": [
         {
           "label": "작성 중",
@@ -224,7 +224,7 @@
       "status": "검수 대기 1건",
       "status_tone": "gold",
       "tag": "제작물과 대시보드 운영을 검토합니다. 롱폼과 쇼츠를 GitHub Issues로 한 번씩 검수하고, 배포 전 마지막 점검을 맡습니다.",
-      "image": "assets/img/char-tint.webp",
+      "image": "assets/img/char-tint.webp?v=2",
       "stats": [
         {
           "label": "검수 방식",
@@ -279,7 +279,7 @@
       "status": "연동 가동",
       "status_tone": "green",
       "tag": "GitHub와 유튜브 데이터를 잇고 자동화를 돌립니다. 이 화면의 live-status.json과 내장 스냅샷도 피클이 갱신합니다.",
-      "image": "assets/img/char-pickle.webp",
+      "image": "assets/img/char-pickle.webp?v=2",
       "stats": [
         {
           "label": "데이터 갱신",
@@ -340,7 +340,7 @@
       "status": "30클립 테스트 준비",
       "status_tone": "blue",
       "tag": "코드와 자동화 실행을 맡습니다. 30클립 자동 컷, 전반·후반 분할, 쇼츠 9:16 변환 같은 실행 작업을 처리합니다.",
-      "image": "assets/img/char-codex.webp",
+      "image": "assets/img/char-codex.webp?v=2",
       "stats": [
         {
           "label": "테스트",
