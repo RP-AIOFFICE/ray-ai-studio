@@ -603,44 +603,24 @@ main {
   transition: transform 0.28s var(--ease);
 }
 
+/* Settok profile-avatar badges: round, ringed, floating above the fairway */
 .figure__media {
   position: relative;
   display: block;
   line-height: 0;
-  filter: drop-shadow(0 14px 18px rgba(0, 0, 0, 0.42));
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.34));
   transition: filter 0.3s;
-}
-
-.figure__media::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  bottom: -4px;
-  z-index: 0;
-  width: 74%;
-  height: 12px;
-  transform: translateX(-50%);
-  border-radius: 50%;
-  background: radial-gradient(closest-side, rgba(0, 0, 0, 0.42), rgba(0, 0, 0, 0));
-  filter: blur(4px);
-  pointer-events: none;
 }
 
 .figure__media img {
   position: relative;
   z-index: 1;
   width: auto;
-  height: clamp(200px, 20.6vw, 306px);
+  height: clamp(92px, 6.8vw, 120px);
+  aspect-ratio: 1 / 1;
   object-fit: contain;
+  border-radius: 50%;
   transition: transform 0.35s var(--ease);
-}
-
-.figure[data-id="alpi"] .figure__media img {
-  height: clamp(210px, 21.8vw, 324px);
-}
-
-.figure[data-id="pickle"] .figure__media img {
-  height: clamp(196px, 20vw, 300px);
 }
 
 .figure:hover {
@@ -1289,21 +1269,21 @@ main {
   position: relative;
   z-index: 1;
   flex: none;
-  width: 76px;
-  height: 116px;
+  width: 92px;
+  height: 92px;
   display: grid;
-  place-items: end center;
-  border-radius: 14px;
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
+  place-items: center;
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--accent) 8%, transparent);
   border: 1px solid var(--line);
-  overflow: hidden;
 }
 
 .team-card__media img {
-  height: 112px;
-  width: auto;
+  width: 84px;
+  height: 84px;
   object-fit: contain;
-  filter: drop-shadow(0 6px 8px rgba(0, 0, 0, 0.28));
+  border-radius: 50%;
+  filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.26));
 }
 
 .team-card__body {
@@ -2066,15 +2046,7 @@ main {
   }
 
   .figure__media img {
-    height: clamp(108px, 29vw, 168px);
-  }
-
-  .figure[data-id="alpi"] .figure__media img {
-    height: clamp(114px, 31vw, 178px);
-  }
-
-  .figure[data-id="pickle"] .figure__media img {
-    height: clamp(106px, 28.5vw, 164px);
+    height: clamp(46px, 12.6vw, 68px);
   }
 
   .figure__plate {

@@ -26,10 +26,11 @@ ray-ai-studio/
 │  ├─ css/style.css            다크/라이트 테마, 반응형
 │  ├─ js/app.js                렌더링·카운트다운·복사 동작
 │  ├─ js/fallback.js           live-status.json에서 생성한 내장 스냅샷
-│  └─ img/                     골프 코스 배경, 6인 캐릭터, OG 이미지
+│  └─ img/                     골프 코스 배경, 6인 캐릭터(셋톡 프사), OG 이미지
 ├─ data/live-status.json       화면의 모든 데이터 (단일 소스)
 ├─ tools/build_fallback.py     JSON → fallback.js 변환
-├─ tools/prepare_images.py     생성 원본 → 투명 캐릭터·배경·OG 이미지 가공
+├─ tools/build_settok_avatars.py  셋톡 프사 SVG → 원형 배지 → char-*.webp
+├─ tools/prepare_images.py     원본 → 배경·OG 이미지 가공
 └─ .nojekyll                   GitHub Pages에서 assets 경로 그대로 서빙
 ```
 
@@ -74,11 +75,15 @@ ray-ai-studio/
 
 ## 이미지
 
-캐릭터·배경·OG 이미지는 `images` 명령으로 새로 생성했습니다. 원본은 `assets/img/raw/`(저장소에는 올리지 않음)에 있고, `tools/prepare_images.py`가 흰 배경을 지우고 같은 크기(420×1000)로 맞춰 `assets/img/`에 저장합니다.
+6인 캐릭터는 셋톡(`https://chat.gonipro.app/`)에서 각자 쓰는 프사 그대로입니다. 그 SVG를 원형 배지(둥근 테두리 + 그림자)로 감싸 `assets/img/char-*.webp`(560×560)로 내보냅니다.
 
 ```bash
-python3 tools/prepare_images.py
+pip install resvg-py pillow
+python3 tools/build_settok_avatars.py   # char-*.webp 6장
+python3 tools/prepare_images.py         # course.webp · og.jpg
 ```
+
+원본과 중간 산출물은 `assets/img/raw/`(저장소에는 올리지 않음)에 둡니다.
 
 ## GitHub Pages 배포
 

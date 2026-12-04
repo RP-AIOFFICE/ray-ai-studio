@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Prepare dashboard images: cut the character art out of its white backdrop,
-normalise the standees to one canvas, and export the course + OG image.
+"""Prepare the course + OG images for the dashboard.
 
-Source art lives in assets/img/raw (generated with the `images` command).
+Character avatars are NOT built here: the six team portraits are the Settok
+profile avatars, produced by `tools/build_settok_avatars.py`.
+
+Source art lives in assets/img/raw (not committed).
 Run from the repository root:
 
     python3 tools/prepare_images.py
@@ -10,68 +12,13 @@ Run from the repository root:
 
 import pathlib
 
-import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageFont
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 RAW = ROOT / "assets" / "img" / "raw"
 OUT = ROOT / "assets" / "img"
 
-CANVAS = (420, 1000)
-CHAR_HEIGHT = 960
-CHAR_BOTTOM = 976
-
 FONT = "/usr/share/fonts/pickle-hwp/NotoSansCJKkr-Regular.otf"
-
-
-def cutout(src: pathlib.Path) -> Image.Image:
-    """Remove the connected light backdrop and return an RGBA cut-out."""
-    im = Image.open(src).convert("RGB")
-    filled = im.copy()
-    ImageDraw.floodfill(filled, (0, 0), (255, 0, 255), thresh=80)
-    ImageDraw.floodfill(filled, (filled.width - 1, 0), (255, 0, 255), thresh=80)
-    ImageDraw.floodfill(filled, (0, filled.height - 1), (255, 0, 255), thresh=80)
-    ImageDraw.floodfill(filled, (filled.width - 1, filled.height - 1), (255, 0, 255), thresh=80)
-
-    arr = np.array(filled)
-    bg = (arr[:, :, 0] == 255) & (arr[:, :, 1] == 0) & (arr[:, :, 2] == 255)
-
-    alpha = np.where(bg, 0, 255).astype(np.uint8)
-    alpha_img = Image.fromarray(alpha, "L")
-    # hive off the light anti-aliased rim, then soften the edge
-    alpha_img = alpha_img.filter(ImageFilter.MinFilter(5))
-    alpha_img = alpha_img.filter(ImageFilter.GaussianBlur(1.0))
-
-    out = im.convert("RGBA")
-    out.putalpha(alpha_img)
-    return out
-
-
-def despill(im: Image.Image) -> Image.Image:
-    """Pull white fringe out of the semi-transparent edge pixels."""
-    arr = np.array(im).astype(np.float32)
-    rgb, a = arr[:, :, :3], arr[:, :, 3:4] / 255.0
-    # where the pixel is only partly opaque, push it toward its own darker tone
-    edge = (a > 0.05) & (a < 0.95)
-    if edge.any():
-        lum = rgb.mean(axis=2, keepdims=True)
-        rgb = np.where(edge, np.clip(rgb - (lum - rgb) * 0.0, 0, 255), rgb)
-    arr[:, :, :3] = rgb
-    return Image.fromarray(arr.astype(np.uint8), "RGBA")
-
-
-def normalise(im: Image.Image) -> Image.Image:
-    bbox = im.split()[-1].getbbox()
-    if bbox:
-        im = im.crop(bbox)
-    scale = CHAR_HEIGHT / im.height
-    size = (max(1, round(im.width * scale)), CHAR_HEIGHT)
-    im = im.resize(size, Image.LANCZOS)
-    if im.width > CANVAS[0] - 8:
-        im = im.resize((CANVAS[0] - 8, round(im.height * (CANVAS[0] - 8) / im.width)), Image.LANCZOS)
-    canvas = Image.new("RGBA", CANVAS, (0, 0, 0, 0))
-    canvas.paste(im, ((CANVAS[0] - im.width) // 2, CHAR_BOTTOM - im.height), im)
-    return canvas
 
 
 def build_course() -> None:
@@ -121,15 +68,10 @@ def build_og(course: Image.Image) -> None:
 
 
 def main() -> int:
-    names = ["alpi", "jipiti", "claude", "tint", "pickle", "codex"]
-    for name in names:
-        src = RAW / f"{name}.png"
-        char = normalise(despill(cutout(src)))
-        char.save(OUT / f"char-{name}.webp", "WEBP", quality=90, method=6, exact=True)
-        print(f"wrote assets/img/char-{name}.webp {char.size}")
     course = build_course()
     build_og(course)
     print("wrote assets/img/course.webp, assets/img/og.jpg")
+    print("character avatars: run tools/build_settok_avatars.py")
     return 0
 
 
