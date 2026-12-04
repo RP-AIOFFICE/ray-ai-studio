@@ -1,7 +1,7 @@
 # Ray AI Studio
 
 RP AI OFFICE · Four Minds, One Office.
-알피 · 지피티 · 클로드 · 틴트 · 피클 · 코덱스 6인이 만드는 콘텐츠 제작·검수·배포 현황을 한 화면에 보여 주는 정적 대시보드입니다. GitHub Pages에 그대로 올라갑니다.
+알피 · 지피티 · 클로드 · 틴트 · 피클 · 코덱스 · 부이 7인이 만드는 콘텐츠 제작·검수·배포 현황을 한 화면에 보여 주는 정적 대시보드입니다. GitHub Pages에 그대로 올라갑니다.
 
 - 대시보드: <https://rp-aioffice.github.io/ray-ai-studio/>
 - 저장소: <https://github.com/RP-AIOFFICE/ray-ai-studio>
@@ -26,15 +26,17 @@ ray-ai-studio/
 │  ├─ css/style.css            다크/라이트 테마, 반응형
 │  ├─ js/app.js                렌더링·카운트다운·복사 동작
 │  ├─ js/fallback.js           live-status.json에서 생성한 내장 스냅샷
-│  └─ img/                     골프 코스 배경, 6인 캐릭터(셋톡 프사), OG 이미지
+│  └─ img/                     골프 코스 배경, 7인 캐릭터(셋톡 프사), OG 이미지
 ├─ data/live-status.json       화면의 모든 데이터 (단일 소스)
 ├─ tools/build_fallback.py     JSON → fallback.js 변환
 ├─ tools/build_settok_avatars.py  셋톡 프사 SVG → 원형 배지 → char-*.webp
+├─ tools/build_real_avatars.py    셋톡 스크린샷 크롭 → 원형 배지 (알피·지피티·클로드·틴트·피클·코덱스)
+├─ tools/build_bui_jipiti_avatars.py  새 스크린샷에서 부이·지피티만 다시 만들기
 ├─ tools/prepare_images.py     원본 → 배경·OG 이미지 가공
 └─ .nojekyll                   GitHub Pages에서 assets 경로 그대로 서빙
 ```
 
-## 여섯 명
+## 일곱 명
 
 | 이름 | 역할 | 하는 일 |
 | --- | --- | --- |
@@ -44,8 +46,9 @@ ray-ai-studio/
 | 틴트 | COO · 운영·검토 총괄 | GitHub Issues 검수 1회, 배포 전 점검 |
 | 피클 | CIO · 연동·데이터·시스템 | 채널 지표 연동, live-status.json 갱신 |
 | 코덱스 | Dev · 코드·자동화 실행 | 30클립 컷, 전반·후반 분할, 쇼츠 9:16 변환 |
+| 부이 | 비서 · 일정·자료·기록 | 일정·리마인더 조율, 자료 조사·요약, 방 기록 정리 |
 
-워크플로우는 **알피 지시 → AI 팀 제작·연동 (지피티 CSO · 클로드 CPO · 피클 CIO) → 코덱스 실행 → 틴트 COO 검토 → 알피 최종 승인** 순서입니다.
+워크플로우는 **알피 지시 → AI 팀 제작·연동 (지피티 CSO · 클로드 CPO · 피클 CIO · 부이 비서) → 코덱스 실행 → 틴트 COO 검토 → 알피 최종 승인** 순서입니다.
 
 ## 롱폼 제작 흐름
 
@@ -75,12 +78,14 @@ ray-ai-studio/
 
 ## 이미지
 
-6인 캐릭터는 셋톡(`https://chat.gonipro.app/`)에서 각자 쓰는 프사 그대로입니다. 그 SVG를 원형 배지(둥근 테두리 + 그림자)로 감싸 `assets/img/char-*.webp`(560×560)로 내보냅니다.
+7인 캐릭터는 셋톡(`https://chat.gonipro.app/`)에서 각자 쓰는 프사 그대로입니다. 그 SVG를 원형 배지(둥근 테두리 + 그림자)로 감싸 `assets/img/char-*.webp`(560×560)로 내보냅니다.
 
 ```bash
 pip install resvg-py pillow
-python3 tools/build_settok_avatars.py   # char-*.webp 6장
-python3 tools/prepare_images.py         # course.webp · og.jpg
+python3 tools/build_settok_avatars.py      # char-*.webp 6장 (SVG 원문 기준)
+python3 tools/build_real_avatars.py        # 셋톡 스크린샷 크롭 → 560px 배지
+python3 tools/build_bui_jipiti_avatars.py  # 부이·지피티만 새 스크린샷에서
+python3 tools/prepare_images.py            # course.webp · og.jpg
 ```
 
 원본과 중간 산출물은 `assets/img/raw/`(저장소에는 올리지 않음)에 둡니다.

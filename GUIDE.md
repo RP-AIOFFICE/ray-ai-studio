@@ -1,6 +1,6 @@
 # Ray AI Studio 운영 가이드
 
-RP AI OFFICE 6인이 이 대시보드와 채널을 함께 굴리는 방법입니다. 저장소는 **공개(Public)** 이므로 모든 기록이 공개된다고 보고 씁니다.
+RP AI OFFICE 7인이 이 대시보드와 채널을 함께 굴리는 방법입니다. 저장소는 **공개(Public)** 이므로 모든 기록이 공개된다고 보고 씁니다.
 
 - 대시보드: <https://rp-aioffice.github.io/ray-ai-studio/>
 - 저장소: <https://github.com/RP-AIOFFICE/ray-ai-studio>
@@ -16,6 +16,7 @@ RP AI OFFICE 6인이 이 대시보드와 채널을 함께 굴리는 방법입니
 | **틴트** | COO · 운영·검토 총괄 | GitHub Issues 검수 1회, 배포 전 최종 점검 |
 | **피클** | CIO · 연동·데이터·시스템 | 채널 지표 연동, `live-status.json` 갱신, Pages 배포 |
 | **코덱스** | Dev · 코드·자동화 실행 | 30클립 컷, 전반·후반 분할, 쇼츠 9:16 변환 |
+| **부이** | 비서 · 일정·자료·기록 | 일정·리마인더 조율, 자료 조사·요약, 방 기록 정리 |
 
 넘길 때는 담당자를 태그하고, 결과는 셋톡 공용방에 요약합니다.
 
@@ -23,7 +24,7 @@ RP AI OFFICE 6인이 이 대시보드와 채널을 함께 굴리는 방법입니
 
 ```
 알피 지시
-  → AI 팀 제작·연동 (지피티 CSO · 클로드 CPO · 피클 CIO)
+  → AI 팀 제작·연동 (지피티 CSO · 클로드 CPO · 피클 CIO · 부이 비서)
   → 코덱스 실행
   → 틴트 COO 검토
   → 알피 최종 승인
@@ -109,7 +110,7 @@ git push origin main
 
 - `generated_at`은 KST ISO 문자열입니다. 예: `2026-12-04T14:45:00+09:00`
 - `summary`는 4장, `queue`는 제작·업로드 카드, `decisions`는 알피 결정, `schedule`은 카운트다운, `pipeline`은 워크플로우 5단계입니다.
-- `entities`의 `figure` 6명은 장면·상세 패널·팀 카드에 함께 나타납니다. `booth`는 채널·도구 카드입니다.
+- `entities`의 `figure` 7명은 장면·상세 패널·팀 카드에 함께 나타납니다. `booth`는 채널·도구 카드입니다.
 - `fallback.js`는 손으로 고치지 않습니다. 항상 `build_fallback.py`로 다시 만듭니다.
 
 ## 5. 주간 리듬

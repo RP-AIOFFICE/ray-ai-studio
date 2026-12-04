@@ -617,7 +617,9 @@ main {
   position: relative;
   z-index: 1;
   width: auto;
-  height: clamp(46px, 14.4cqw, 128px);
+  /* seven badges on one line: 12.4cqw keeps the row inside the scene at
+     every width (14.4cqw was sized for six) */
+  height: clamp(42px, 12.4cqw, 116px);
   aspect-ratio: 1 / 1;
   object-fit: contain;
   transition: transform 0.35s var(--ease);
@@ -655,8 +657,8 @@ main {
   display: flex;
   flex-direction: column;
   align-items: center;
-  max-width: 112px;
-  padding: 5px 10px 6px;
+  max-width: 104px;
+  padding: 5px 8px 6px;
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.2);
   background: rgba(4, 12, 8, 0.56);
@@ -681,7 +683,7 @@ main {
 
 .figure__role {
   display: block;
-  max-width: 108px;
+  max-width: 90px;
   font-size: 9px;
   color: rgba(255, 255, 255, 0.72);
   white-space: nowrap;
@@ -1207,10 +1209,19 @@ main {
 }
 
 /* ---------- team ---------- */
+/* 7 cards: 4 per row on desktop with the last row centred, 3 / 2 / 1 on
+   narrower screens. Flex is used instead of grid so the short last row
+   sits centred instead of leaving a hole on the right. */
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 12px;
+}
+
+.team-grid > .team-card {
+  flex: 0 0 calc((100% - 36px) / 4);
+  min-width: 0;
 }
 
 .team-card {
@@ -1897,6 +1908,12 @@ main {
 }
 
 /* ---------- responsive ---------- */
+@media (max-width: 1279px) {
+  .team-grid > .team-card {
+    flex-basis: calc((100% - 24px) / 3);
+  }
+}
+
 @media (max-width: 1180px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) 340px;
@@ -1907,8 +1924,7 @@ main {
   }
 
   .summary-grid,
-  .schedule-grid,
-  .team-grid {
+  .schedule-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
@@ -1952,6 +1968,10 @@ main {
 
   .decision-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .team-grid > .team-card {
+    flex-basis: calc((100% - 12px) / 2);
   }
 }
 
@@ -2079,8 +2099,11 @@ main {
   }
 
   .team-grid {
-    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
+  }
+
+  .team-grid > .team-card {
+    flex-basis: 100%;
   }
 
   .summary-grid {
