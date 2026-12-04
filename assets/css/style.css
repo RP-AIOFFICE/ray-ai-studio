@@ -617,7 +617,7 @@ main {
   position: relative;
   z-index: 1;
   width: auto;
-  height: clamp(52px, 14.4cqw, 128px);
+  height: clamp(46px, 14.4cqw, 128px);
   aspect-ratio: 1 / 1;
   object-fit: contain;
   transition: transform 0.35s var(--ease);
